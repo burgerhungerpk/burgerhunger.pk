@@ -96,7 +96,7 @@ export function CartPage() {
       : "flex w-full flex-col items-center justify-center rounded-xl bg-brand px-4 py-3.5 text-white shadow-[0_5px_0_0_#9a000c] transition-transform hover:translate-y-0.5 hover:shadow-[0_3px_0_0_#9a000c] active:translate-y-1 active:shadow-none";
 
   return (
-    <div className="bg-[#f3f3f5] text-foreground dark:bg-background">
+    <div className="overflow-x-hidden bg-[#f3f3f5] text-foreground dark:bg-background">
       <div className="mx-auto grid w-full max-w-7xl gap-6 px-4 pb-8 pt-2 sm:gap-8 sm:px-6 sm:pt-3 lg:grid-cols-[minmax(0,1fr)_22.5rem] lg:items-start lg:gap-x-10 lg:gap-y-8 lg:pb-10 lg:pt-6">
         <section className="min-w-0">
           <div className="mb-3 flex items-center gap-2">
@@ -289,7 +289,7 @@ export function CartPage() {
           </div>
         </aside>
 
-        <section className="min-w-0">
+        <section className="min-w-0 max-w-full overflow-hidden">
           <div className="mb-4 flex items-center gap-2.5 sm:mb-5">
             <span
               className="h-5 w-1.5 shrink-0 bg-gradient-to-b from-accent via-[#ff8a00] to-brand"
@@ -299,17 +299,17 @@ export function CartPage() {
               You may also like
             </h2>
           </div>
-          <div className="no-scrollbar -mx-4 flex gap-3 overflow-x-auto overscroll-x-contain px-4 pb-2 sm:-mx-6 sm:gap-4 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible lg:px-0">
+          <div className="no-scrollbar flex max-w-full gap-3 overflow-x-auto overscroll-x-contain pb-2 touch-pan-x sm:gap-4 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible">
             {suggestions.map((item) => (
               <article
                 key={item.id}
-                className="flex w-[7.5rem] shrink-0 flex-col items-center sm:w-36 lg:w-auto"
+                className="flex w-[7.25rem] shrink-0 flex-col items-center sm:w-36 lg:w-auto"
               >
                 <ProductImage
                   src={item.image}
                   alt={item.name}
                   aspect="aspect-square"
-                  className="mb-2 w-full max-w-[7.5rem] bg-white dark:bg-placeholder sm:mb-3 sm:max-w-[8.5rem]"
+                  className="mb-2 w-full max-w-[7.25rem] bg-white dark:bg-placeholder sm:mb-3 sm:max-w-[8.5rem]"
                   sizes="136px"
                 />
                 <h3 className="mb-2 line-clamp-2 min-h-[2.5rem] text-center text-xs font-medium leading-snug text-foreground sm:mb-3 sm:text-sm">
