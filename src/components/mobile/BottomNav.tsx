@@ -20,23 +20,23 @@ export function BottomNav() {
 
   return (
     <nav
-      className="fixed inset-x-0 bottom-0 z-40 rounded-t-2xl border-t border-border bg-header pb-[env(safe-area-inset-bottom)] md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 h-[calc(4rem+env(safe-area-inset-bottom))] shrink-0 rounded-t-2xl border-t border-border bg-header pb-[env(safe-area-inset-bottom)] md:hidden"
       aria-label="Primary"
     >
       <ul className="mx-auto flex h-16 max-w-lg items-stretch justify-between px-1">
         {bottomNavTabs.map((tab) => {
           const active = isActive(tab);
           return (
-            <li key={tab.id} className="flex flex-1">
+            <li key={tab.id} className="flex min-h-0 flex-1">
               <Link
                 href={tab.href}
-                className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-1 text-[10px] font-semibold uppercase tracking-wide transition-colors ${
+                className={`flex min-h-0 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-1 text-[10px] font-semibold uppercase leading-none tracking-wide transition-colors ${
                   active ? "text-brand" : "text-muted"
                 }`}
                 aria-current={active ? "page" : undefined}
               >
                 <TabIcon id={tab.id} active={active} />
-                <span>{tab.label}</span>
+                <span className="truncate">{tab.label}</span>
               </Link>
             </li>
           );

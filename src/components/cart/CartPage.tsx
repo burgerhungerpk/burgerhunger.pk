@@ -97,13 +97,7 @@ export function CartPage() {
 
   return (
     <div className="bg-[#f3f3f5] text-foreground dark:bg-background">
-      <div
-        className={`mx-auto grid w-full max-w-7xl gap-6 px-4 pt-2 sm:gap-8 sm:px-6 sm:pb-8 sm:pt-3 lg:grid-cols-[minmax(0,1fr)_22.5rem] lg:items-start lg:gap-x-10 lg:gap-y-8 lg:pb-10 lg:pt-6 ${
-          itemCount > 0
-            ? "pb-[calc(6.5rem+env(safe-area-inset-bottom))]"
-            : "pb-8"
-        }`}
-      >
+      <div className="mx-auto grid w-full max-w-7xl gap-6 px-4 pb-8 pt-2 sm:gap-8 sm:px-6 sm:pt-3 lg:grid-cols-[minmax(0,1fr)_22.5rem] lg:items-start lg:gap-x-10 lg:gap-y-8 lg:pb-10 lg:pt-6">
         <section className="min-w-0">
           <div className="mb-3 flex items-center gap-2">
             <button
@@ -283,7 +277,7 @@ export function CartPage() {
               type="button"
               disabled={itemCount === 0}
               onClick={placeOrder}
-              className={`mt-4 hidden lg:flex ${orderButtonClass}`}
+              className={`mt-4 ${orderButtonClass}`}
             >
               <span className="font-display text-base uppercase italic sm:text-lg">
                 Place your order
@@ -333,23 +327,6 @@ export function CartPage() {
           </div>
         </section>
       </div>
-
-      {itemCount > 0 ? (
-        <div className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 border-t border-border bg-header/95 px-4 py-3 backdrop-blur-md lg:hidden">
-          <button
-            type="button"
-            onClick={placeOrder}
-            className={orderButtonClass}
-          >
-            <span className="font-display text-base uppercase italic">
-              Place your order
-            </span>
-            <span className="mt-0.5 text-xs font-semibold opacity-90">
-              {itemCountLabel(itemCount)} · {formatRupees(total)}
-            </span>
-          </button>
-        </div>
-      ) : null}
 
       <ProductDetailModal
         item={selectedItem}
